@@ -1,1 +1,413 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIXELIX | סטודיו דיגיטלי לעסקים קטנים</title>
+<meta name="description" content="PIXELIX – סטודיו דיגיטלי שבונה אתרי תדמית, מערכות קטנות וחבילות תוכן לעסקים קטנים בישראל.">
+<meta name="theme-color" content="#0D1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1020'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%239B83FF'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%239B83FF'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%23F7F7FB' opacity='.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#9B83FF;--navy:#0D1020;--white:#F7F7FB;--navy2:#161a30;--line:rgba(247,247,251,.12);--muted:rgba(247,247,251,.7);--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Rubik','Heebo',Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.skip{position:absolute;top:-60px;right:8px;background:var(--violet);color:var(--navy);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:8px}
 
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(13,16,32,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:1.15rem}
+.logo-mark{width:22px;height:22px;border-radius:5px;background:
+ linear-gradient(var(--violet),var(--violet)) 2px 2px/8px 8px no-repeat,
+ linear-gradient(var(--violet),var(--violet)) 12px 12px/8px 8px no-repeat,
+ linear-gradient(rgba(247,247,251,.5),rgba(247,247,251,.5)) 12px 2px/8px 8px no-repeat}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a:not(.btn){color:var(--muted);transition:color .2s}
+.menu a:not(.btn):hover{color:var(--white)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;right:10px;left:10px;height:2px;background:var(--white);transition:transform .25s}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+.btn{display:inline-block;background:var(--violet);color:var(--navy);font-weight:700;padding:14px 30px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(155,131,255,.35)}
+.btn-sm{padding:8px 20px}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--violet);box-shadow:none}
+
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 5vw 70px;overflow:hidden}
+#grid{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;max-width:760px;pointer-events:none}
+.hero-inner a{pointer-events:auto}
+.brand{font-size:clamp(3.2rem,15vw,8rem);font-weight:800;letter-spacing:.08em;line-height:1;background:linear-gradient(180deg,var(--white) 30%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.slogan{margin-top:14px;font-weight:300;letter-spacing:.32em;font-size:clamp(.75rem,2.6vw,1.05rem);color:var(--violet)}
+.lead{margin:26px auto 34px;max-width:520px;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@keyframes rise{from{opacity:0;transform:translateY(24px);letter-spacing:.3em}}
+
+.section{padding:96px 5vw;max-width:1180px;margin:auto}
+.alt{max-width:none;background:var(--navy2)}
+.alt>*{max-width:1180px;margin-inline:auto}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:14px}
+h3{font-size:1.2rem;font-weight:500;margin-bottom:8px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{padding:30px;border:1px solid var(--line);border-radius:var(--r);background:rgba(247,247,251,.03);transition:border-color .25s}
+.card:hover{border-color:var(--violet)}
+.card p{color:var(--muted)}
+.price{margin-top:18px;color:var(--violet)!important;font-weight:700;font-size:1.25rem}
+
+.notice{margin:6px auto 36px;padding:14px 18px;border-radius:12px;border:1px dashed var(--violet);color:var(--white)}
+.work p{color:var(--muted)}
+.shot{position:relative;aspect-ratio:4/3;border-radius:var(--r);margin-bottom:16px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden;border:1px solid var(--line)}
+.shot.cafe{background:linear-gradient(145deg,#3b2a22,#6b4a37)}
+.shot.design{background:linear-gradient(145deg,#1c3a4a,#9B83FF)}
+.shot.studio{background:linear-gradient(145deg,#1d3b32,#7fb59a)}
+.tag{position:absolute;top:12px;left:12px;background:var(--navy);color:var(--white);font-size:.78rem;padding:3px 12px;border-radius:999px;border:1px solid var(--violet)}
+.m-bar{height:8px;width:30%;border-radius:4px;background:rgba(255,255,255,.5);margin-top:26px}
+.m-title{height:26px;width:70%;border-radius:6px;background:rgba(255,255,255,.85)}
+.m-row{display:flex;gap:10px;margin-top:auto}
+.m-row i{flex:1;height:54px;border-radius:8px;background:rgba(255,255,255,.22)}
+
+.why{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px;margin-top:30px}
+.why li{border-top:2px solid var(--violet);padding-top:18px}
+.why p{color:var(--muted)}
+
+.form{display:grid;gap:18px;max-width:640px}
+label{display:grid;gap:6px;font-weight:500}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--navy);color:var(--white)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);border-color:transparent}
+.form .btn{justify-self:start}
+.status{min-height:1.5em;color:var(--violet)}
+
+.foot{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;padding:32px 5vw;border-top:1px solid var(--line);color:var(--muted)}
+.foot span[dir]{letter-spacing:.2em;font-size:.8rem}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:760px){
+ .burger{display:block}
+ .menu{position:fixed;top:68px;inset-inline:0;flex-direction:column;gap:6px;padding:20px 5vw 28px;background:var(--navy);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s;align-items:stretch;text-align:center}
+ .menu.open{transform:none}
+ .menu a{padding:10px}
+ .section{padding:72px 5vw}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* FAQ */
+.faq{display:grid;gap:12px;max-width:760px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:rgba(247,247,251,.03)}
+.faq details[open]{border-color:var(--violet)}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{margin-top:10px;color:var(--muted)}
+/* Chat */
+.chat-fab{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;background:var(--violet);color:var(--navy);font:inherit;font-weight:700;border:0;border-radius:50%;width:62px;height:62px;padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.chat-fab:hover{transform:scale(1.07)}
+.chat{position:fixed;bottom:96px;inset-inline-start:20px;z-index:60;width:min(360px,calc(100vw - 40px));height:min(480px,calc(100svh - 126px));display:flex;flex-direction:column;background:var(--navy2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.chat[hidden]{display:none}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chat-head button{background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer;line-height:1;width:36px;height:36px}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:rgba(247,247,251,.08);align-self:flex-start}
+.msg.me{background:var(--violet);color:var(--navy);align-self:flex-end}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="PIXELIX – לדף הבית"><span class="logo-mark" aria-hidden="true"></span>PIXELIX</a>
+  <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" class="menu">
+    <a href="#services">שירותים</a>
+    <a href="#portfolio">תיק עבודות</a>
+    <a href="#why">למה PIXELIX</a>
+    <a href="#faq">שאלות נפוצות</a>
+    <a href="#contact" class="btn btn-sm">בואו נדבר</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <h1 class="brand">PIXELIX</h1>
+    <p class="slogan" dir="ltr">WE BUILD YOUR DIGITAL FUTURE</p>
+    <p class="lead">אנחנו בונים אתרים, מערכות קטנות ותוכן לעסקים קטנים בישראל – נקי, מהיר ומותאם לנייד.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">קבלו הצעה</a>
+      <a class="btn btn-ghost" href="#portfolio">צפו בהדגמות</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <h2>מה אנחנו בונים</h2>
+  <p class="sub">שלושה שירותים, מחירים שמתאימים לעסק קטן. המחירים הם הצעה התחלתית ויתואמו מול כל פרויקט.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>אתרי תדמית</h3>
+      <p>דף נחיתה או אתר קטן למסעדה, מספרה, חנות או טכנאי: שעות פתיחה, תמונות, מפה וכפתור יצירת קשר.</p>
+      <p class="price">250–500 ₪</p>
+    </article>
+    <article class="card">
+      <h3>מערכות קטנות</h3>
+      <p>טופס הזמנות, ניהול פניות, מעקב לקוחות או מחשבון מחירים, בלי תוכנות יקרות.</p>
+      <p class="price">400–900 ₪</p>
+    </article>
+    <article class="card">
+      <h3>חבילות תוכן</h3>
+      <p>פוסטים לרשתות, רעיונות לסרטונים ועיצובים בסגנון אחיד שמתאים לעסק.</p>
+      <p class="price">100–250 ₪</p>
+    </article>
+  </div>
+</section>
+
+<section class="section alt" id="portfolio">
+  <h2>תיק עבודות</h2>
+  <p class="notice"><strong>שימו לב:</strong> שלושת הפרויקטים כאן הם הדגמות שיצרנו כדי להראות את היכולות שלנו. הם אינם לקוחות אמיתיים.</p>
+  <div class="cards">
+    <article class="work">
+      <div class="shot cafe" role="img" aria-label="הדגמה: אתר לבית קפה">
+        <span class="tag">הדגמה</span>
+        <div class="m-bar"></div><div class="m-title"></div><div class="m-row"><i></i><i></i><i></i></div>
+      </div>
+      <h3>בית קפה "קורטדו"</h3>
+      <p>תפריט דיגיטלי, שעות פתיחה והזמנת שולחן.</p>
+    </article>
+    <article class="work">
+      <div class="shot design" role="img" aria-label="הדגמה: אתר לעסק עיצוב">
+        <span class="tag">הדגמה</span>
+        <div class="m-bar"></div><div class="m-title"></div><div class="m-row"><i></i><i></i><i></i></div>
+      </div>
+      <h3>עסק עיצוב "קו וצבע"</h3>
+      <p>גלריית עבודות וטופס בקשת הצעת מחיר.</p>
+    </article>
+    <article class="work">
+      <div class="shot studio" role="img" aria-label="הדגמה: אתר לסטודיו">
+        <span class="tag">הדגמה</span>
+        <div class="m-bar"></div><div class="m-title"></div><div class="m-row"><i></i><i></i><i></i></div>
+      </div>
+      <h3>סטודיו "גוף ונשימה"</h3>
+      <p>לוח שיעורים, מחירון והרשמה לשיעור ניסיון.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <h2>למה PIXELIX</h2>
+  <ul class="why">
+    <li><h3>עיצוב מודרני</h3><p>מראה נקי ומקצועי שמעלה את האמון בעסק שלכם.</p></li>
+    <li><h3>מותאם לנייד</h3><p>רוב הגולשים מגיעים מהטלפון, ולכן כל אתר נבנה קודם כול לנייד.</p></li>
+    <li><h3>מחיר הוגן</h3><p>מחיר מוגדר מראש, בלי הפתעות ובלי חוזים ארוכים.</p></li>
+    <li><h3>עבודה שקופה</h3><p>רואים הדגמה לפני שמחליטים, ומשפרים יחד עד שמרוצים.</p></li>
+  </ul>
+</section>
+
+<section class="section" id="faq">
+  <h2>שאלות נפוצות</h2>
+  <div class="faq">
+    <details><summary>כמה זה עולה?</summary><p>אתר תדמית 250–500 ₪, מערכת קטנה 400–900 ₪, חבילת תוכן 100–250 ₪. אלה מחירים התחלתיים, והמחיר הסופי מתואם מול כל פרויקט.</p></details>
+    <details><summary>האם הפרויקטים בתיק העבודות אמיתיים?</summary><p>לא. אלה הדגמות שיצרנו כדי להראות את היכולות שלנו, והן לא לקוחות אמיתיים.</p></details>
+    <details><summary>האתר יעבוד יפה בטלפון?</summary><p>כן. כל אתר נבנה קודם כול לנייד ורק אחר כך למחשב.</p></details>
+    <details><summary>איך מתחילים?</summary><p>ממלאים את הטופס בסוף העמוד. הוא פותח הודעת מייל מוכנה, ואנחנו חוזרים אליכם.</p></details>
+  </div>
+</section>
+
+<section class="section alt" id="contact">
+  <h2>בואו נדבר</h2>
+  <p class="sub">ספרו לנו בקצרה על העסק. הטופס פותח הודעת מייל מוכנה לשליחה.</p>
+  <form id="form" class="form" novalidate>
+    <label>שם<input name="name" required autocomplete="name"></label>
+    <label>שם העסק<input name="biz"></label>
+    <label>איך ליצור קשר (מייל או טלפון)<input name="contact" required></label>
+    <label>מה תרצו שנבנה?
+      <select name="service">
+        <option>אתר תדמית</option><option>מערכת קטנה</option><option>חבילת תוכן</option><option>עוד לא בטוח</option>
+      </select>
+    </label>
+    <label>הודעה<textarea name="msg" rows="4"></textarea></label>
+    <button class="btn" type="submit">הכינו הודעה</button>
+    <p id="status" class="status" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="logo"><span class="logo-mark" aria-hidden="true"></span>PIXELIX</span>
+  <span dir="ltr">WE BUILD YOUR DIGITAL FUTURE</span>
+  <small>© <span id="year"></span> PIXELIX. הפרויקטים באתר הם הדגמות.</small>
+</footer>
+<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chat" aria-label="שיחה עם הבוט של PIXELIX" title="שאלו את הבוט">
+  <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" fill="currentColor"><circle cx="16" cy="4" r="2"/><rect x="15" y="5" width="2" height="5"/><rect x="3" y="14" width="3" height="7" rx="1.5"/><rect x="26" y="14" width="3" height="7" rx="1.5"/><rect x="6" y="10" width="20" height="16" rx="5"/><rect x="10" y="15" width="4" height="4" rx="1" style="fill:var(--violet)"/><rect x="18" y="15" width="4" height="4" rx="1" style="fill:var(--violet)"/><rect x="12" y="21" width="8" height="2" rx="1" style="fill:var(--violet);opacity:.7"/></svg>
+</button>
+<section class="chat" id="chat" aria-label="צ'אט עם PIXELIX" hidden>
+  <div class="chat-head"><strong>PIXELIX</strong><button id="chatClose" aria-label="סגירת הצ'אט">×</button></div>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm"><input id="chatInput" maxlength="300" placeholder="כתבו שאלה..." aria-label="הודעה" autocomplete="off"><button class="btn btn-sm" type="submit">שלחו</button></form>
+</section>
+<script>
+// ====== צ'אט ללקוחות ======
+// כתובת ה-Worker (ראו worker.js). ריק = הבוט עונה רק מתשובות מוכנות, בחינם ובלי מפתח.
+const CHAT_ENDPOINT = '';
+// חיבור ישיר ל-Gemini: הדביקו כאן מפתח חדש (ורק אחרי שהגבלתם אותו לכתובת האתר, ראו ההסבר).
+const GEMINI_KEY = 'AQ.Ab8RN6JIwn7VB5nXo09b8zmvVybZj5KGWuofeW4Ig_aL1NRkIw';
+const GEMINI_MODEL = 'gemini-2.5-flash';
+const SYSTEM_PROMPT = 'אתה עוזר שירות של PIXELIX, סטודיו דיגיטלי לעסקים קטנים בישראל. ענה בעברית, קצר וידידותי (עד 3 משפטים). שירותים: אתרי תדמית 250-500 ש"ח, מערכות קטנות 400-900 ש"ח, חבילות תוכן 100-250 ש"ח. המחירים התחלתיים ומתואמים מול כל פרויקט. הפרויקטים בתיק העבודות הם הדגמות ולא לקוחות אמיתיים. ליצירת קשר: הטופס בסוף האתר. אל תמציא מידע שלא כתוב כאן; אם אינך יודע, הפנה לטופס.';
+async function askGemini(msgs) {
+  let contents = msgs.map(m => ({ role: m.role === 'bot' ? 'model' : 'user', parts: [{ text: m.text }] }));
+  while (contents.length && contents[0].role !== 'user') contents.shift();
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] }, contents, generationConfig: { maxOutputTokens: 300 } })
+  });
+  if (!r.ok) { console.warn('Gemini error', r.status, await r.text()); return ''; }
+  const d = await r.json();
+  return d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+const FAQ_BOT = [
+  { k: ['מחיר', 'עולה', 'כמה', 'עלות', 'תשלום'], a: 'אתר תדמית: 250–500 ₪. מערכת קטנה: 400–900 ₪. חבילת תוכן: 100–250 ₪. אלה מחירים התחלתיים, והמחיר הסופי מתואם מול כל פרויקט.' },
+  { k: ['שירות', 'בונים', 'מה אתם', 'עושים'], a: 'אנחנו בונים אתרי תדמית, מערכות קטנות (טפסים, ניהול פניות, מחשבון מחירים) וחבילות תוכן לרשתות.' },
+  { k: ['נייד', 'טלפון', 'מובייל'], a: 'כל אתר נבנה קודם כול לנייד, ורק אחר כך למחשב.' },
+  { k: ['תיק', 'עבודות', 'לקוחות', 'דוגמ', 'הדגמ'], a: 'הפרויקטים בתיק העבודות הם הדגמות שיצרנו כדי להראות את היכולות שלנו, ולא לקוחות אמיתיים.' },
+  { k: ['קשר', 'להתחיל', 'הצעה', 'מייל'], a: 'ממלאים את הטופס בסוף העמוד, והוא פותח הודעת מייל מוכנה לשליחה.' }
+];
+const chatEl = document.getElementById('chat'), chatFab = document.getElementById('chatFab');
+const chatLog = document.getElementById('chatLog'), chatInput = document.getElementById('chatInput');
+const chatHistory = [];
+function addMsg(text, who) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who; d.textContent = text;
+  chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+  return d;
+}
+function toggleChat(open) {
+  chatEl.hidden = !open; chatFab.setAttribute('aria-expanded', open);
+  if (open) { if (!chatLog.children.length) addMsg('שלום! אני הבוט של PIXELIX. אפשר לשאול על שירותים, מחירים והזמנה.', 'bot'); chatInput.focus(); }
+}
+chatFab.addEventListener('click', () => toggleChat(chatEl.hidden));
+document.getElementById('chatClose').addEventListener('click', () => { toggleChat(false); chatFab.focus(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !chatEl.hidden) toggleChat(false); });
+function localAnswer(q) {
+  const hit = FAQ_BOT.find(f => f.k.some(w => q.includes(w)));
+  return hit ? hit.a : 'לא בטוח שיש לי תשובה מדויקת לזה. אפשר להשאיר פרטים בטופס בסוף העמוד, ונחזור אליכם.';
+}
+document.getElementById('chatForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = chatInput.value.trim(); if (!q) return;
+  chatInput.value = ''; addMsg(q, 'me'); chatHistory.push({ role: 'user', text: q });
+  const bubble = addMsg('...', 'bot');
+  let reply = '';
+  if (CHAT_ENDPOINT) {
+    try {
+      const r = await fetch(CHAT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: chatHistory.slice(-10) }) });
+      if (r.ok) reply = (await r.json()).reply || '';
+    } catch (err) { /* נופלים לתשובה מוכנה */ }
+  }
+  if (!reply && GEMINI_KEY) {
+    try { reply = await askGemini(chatHistory.slice(-10)); } catch (err) { /* נופלים לתשובה מוכנה */ }
+  }
+  if (!reply) reply = localAnswer(q);
+  bubble.textContent = reply; chatHistory.push({ role: 'bot', text: reply });
+  chatLog.scrollTop = chatLog.scrollHeight;
+});
+
+</script>
+<script>
+// ====== הגדרות – החליפו לפני פרסום (בהסכמת הורה) ======
+const CONTACT_EMAIL = 'YOUR_EMAIL@example.com';
+
+// תפריט נייד
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+menu.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+});
+
+// שנה בפוטר
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// הופעה עדינה בגלילה
+const targets = document.querySelectorAll('.card, .work, .why li, .form, .notice');
+targets.forEach(el => el.classList.add('reveal'));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: .15 });
+  targets.forEach(el => io.observe(el));
+} else targets.forEach(el => el.classList.add('in'));
+
+// טופס: פותח מייל מוכן (אין שרת ואין שמירת מידע)
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const status = document.getElementById('status');
+  if (!f.get('name').trim() || !f.get('contact').trim()) {
+    status.textContent = 'נא למלא שם ודרך ליצירת קשר.';
+    return;
+  }
+  const body = `שם: ${f.get('name')}\nעסק: ${f.get('biz')}\nיצירת קשר: ${f.get('contact')}\nשירות: ${f.get('service')}\n\n${f.get('msg')}`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('פנייה חדשה ל-PIXELIX')}&body=${encodeURIComponent(body)}`;
+  status.textContent = 'פתחנו לכם הודעה במייל. לחצו שליחה כדי לסיים.';
+});
+
+// רשת פיקסלים בהירו: רגע הדגשה אחד בטעינה + תגובה לעכבר/מגע
+const canvas = document.getElementById('grid');
+const ctx = canvas.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = 34; let cols, rows, cells, W, H, pointer = { x: -999, y: -999 }, t0 = performance.now();
+
+function resize() {
+  const dpr = devicePixelRatio || 1;
+  W = canvas.clientWidth; H = canvas.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cols = Math.ceil(W / S); rows = Math.ceil(H / S);
+  cells = Array.from({ length: cols * rows }, () => Math.random());
+}
+function draw(now) {
+  ctx.clearRect(0, 0, W, H);
+  const wave = ((now - t0) / 1800) * (W + H) * 0.6; // גל אחד שעובר על המסך
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const x = i * S, y = j * S, d = Math.hypot(x - pointer.x, y - pointer.y);
+    let a = 0.035 + cells[i * rows + j] * 0.03;
+    a += Math.max(0, 1 - d / 160) * 0.55;
+    const w = Math.abs((x + y) * 0.7 - wave);
+    if (!reduce) a += Math.max(0, 1 - w / 120) * 0.45;
+    ctx.fillStyle = `rgba(155,131,255,${Math.min(a, .9)})`;
+    ctx.fillRect(x + 3, y + 3, S - 6, S - 6);
+  }
+  if (!reduce || now - t0 < 100) requestAnimationFrame(draw);
+}
+function move(e) {
+  const r = canvas.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+  pointer = { x: p.clientX - r.left, y: p.clientY - r.top };
+}
+addEventListener('resize', resize);
+addEventListener('mousemove', move);
+addEventListener('touchmove', move, { passive: true });
+resize(); requestAnimationFrame(draw);
+
+
+</script>
+</body>
+</html>
