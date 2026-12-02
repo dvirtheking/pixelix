@@ -80,7 +80,7 @@ resize(); requestAnimationFrame(draw);
 // ====== צ'אט ללקוחות ======
 // כתובת ה-Worker (ראו worker.js). ריק = הבוט עונה רק מתשובות מוכנות, בחינם ובלי מפתח.
 const CHAT_ENDPOINT = '';
-// חיבור ישיר ל-Gemini: הדביקו כאן מפתח חדש (ורק אחרי שהגבלתם אותו לכתובת האתר, ראו ההסבר).
+// חיבור ישיר ל-Gemini: הדביקו כאן מפתח חדש (ורק אחרי שהגבלתם אותו לכתובת האתר).
 const GEMINI_KEY = '';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 const SYSTEM_PROMPT = 'אתה עוזר שירות של PIXELIX, סטודיו דיגיטלי לעסקים קטנים בישראל. ענה בעברית, קצר וידידותי (עד 3 משפטים). שירותים: אתרי תדמית 250-500 ש"ח, מערכות קטנות 400-900 ש"ח, חבילות תוכן 100-250 ש"ח. המחירים התחלתיים ומתואמים מול כל פרויקט. הפרויקטים בתיק העבודות הם הדגמות ולא לקוחות אמיתיים. ליצירת קשר: הטופס בסוף האתר. אל תמציא מידע שלא כתוב כאן; אם אינך יודע, הפנה לטופס.';
@@ -105,7 +105,7 @@ const FAQ_BOT = [
 ];
 const chatEl = document.getElementById('chat'), chatFab = document.getElementById('chatFab');
 const chatLog = document.getElementById('chatLog'), chatInput = document.getElementById('chatInput');
-const history = [];
+const chatHistory = [];
 function addMsg(text, who) {
   const d = document.createElement('div');
   d.className = 'msg ' + who; d.textContent = text;
@@ -126,19 +126,19 @@ function localAnswer(q) {
 document.getElementById('chatForm').addEventListener('submit', async e => {
   e.preventDefault();
   const q = chatInput.value.trim(); if (!q) return;
-  chatInput.value = ''; addMsg(q, 'me'); history.push({ role: 'user', text: q });
+  chatInput.value = ''; addMsg(q, 'me'); chatHistory.push({ role: 'user', text: q });
   const bubble = addMsg('...', 'bot');
   let reply = '';
   if (CHAT_ENDPOINT) {
     try {
-      const r = await fetch(CHAT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) });
+      const r = await fetch(CHAT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: chatHistory.slice(-10) }) });
       if (r.ok) reply = (await r.json()).reply || '';
     } catch (err) { /* נופלים לתשובה מוכנה */ }
   }
   if (!reply && GEMINI_KEY) {
-    try { reply = await askGemini(history.slice(-10)); } catch (err) { /* נופלים לתשובה מוכנה */ }
+    try { reply = await askGemini(chatHistory.slice(-10)); } catch (err) { /* נופלים לתשובה מוכנה */ }
   }
   if (!reply) reply = localAnswer(q);
-  bubble.textContent = reply; history.push({ role: 'bot', text: reply });
+  bubble.textContent = reply; chatHistory.push({ role: 'bot', text: reply });
   chatLog.scrollTop = chatLog.scrollHeight;
 });
