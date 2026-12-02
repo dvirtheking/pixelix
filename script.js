@@ -1,6 +1,7 @@
 'use strict';
 // ====== הגדרות – החליפו לפני פרסום (בהסכמת הורה) ======
-const CONTACT_EMAIL = 'YOUR_EMAIL@example.com';
+const CONTACT_EMAIL = 'kabla.div@gmail.com
+';
 
 // תפריט נייד
 const burger = document.getElementById('burger');
@@ -81,7 +82,7 @@ resize(); requestAnimationFrame(draw);
 // כתובת ה-Worker (ראו worker.js). ריק = הבוט עונה רק מתשובות מוכנות, בחינם ובלי מפתח.
 const CHAT_ENDPOINT = '';
 // חיבור ישיר ל-Gemini: הדביקו כאן מפתח חדש (ורק אחרי שהגבלתם אותו לכתובת האתר, ראו ההסבר).
-const GEMINI_KEY = '';
+const GEMINI_KEY = 'AQ.Ab8RN6JIwn7VB5nXo09b8zmvVybZj5KGWuofeW4Ig_aL1NRkIw';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 const SYSTEM_PROMPT = 'אתה עוזר שירות של PIXELIX, סטודיו דיגיטלי לעסקים קטנים בישראל. ענה בעברית, קצר וידידותי (עד 3 משפטים). שירותים: אתרי תדמית 250-500 ש"ח, מערכות קטנות 400-900 ש"ח, חבילות תוכן 100-250 ש"ח. המחירים התחלתיים ומתואמים מול כל פרויקט. הפרויקטים בתיק העבודות הם הדגמות ולא לקוחות אמיתיים. ליצירת קשר: הטופס בסוף האתר. אל תמציא מידע שלא כתוב כאן; אם אינך יודע, הפנה לטופס.';
 async function askGemini(msgs) {
