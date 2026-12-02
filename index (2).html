@@ -265,7 +265,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);border-c
 // כתובת ה-Worker (ראו worker.js). ריק = הבוט עונה רק מתשובות מוכנות, בחינם ובלי מפתח.
 const CHAT_ENDPOINT = '';
 // חיבור ישיר ל-Gemini: הדביקו כאן מפתח חדש (ורק אחרי שהגבלתם אותו לכתובת האתר, ראו ההסבר).
-const GEMINI_KEY = '';
+const GEMINI_KEY = 'AQ.Ab8RN6LhT61ZVT6j-04HTid2lbO65gWGumfr5B8m0IBKyDkpPQ';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 const SYSTEM_PROMPT = 'אתה עוזר שירות של PIXELIX, סטודיו דיגיטלי לעסקים קטנים בישראל. ענה בעברית, קצר וידידותי (עד 3 משפטים). שירותים: אתרי תדמית 250-500 ש"ח, מערכות קטנות 400-900 ש"ח, חבילות תוכן 100-250 ש"ח. המחירים התחלתיים ומתואמים מול כל פרויקט. הפרויקטים בתיק העבודות הם הדגמות ולא לקוחות אמיתיים. ליצירת קשר: הטופס בסוף האתר. אל תמציא מידע שלא כתוב כאן; אם אינך יודע, הפנה לטופס.';
 async function askGemini(msgs) {
